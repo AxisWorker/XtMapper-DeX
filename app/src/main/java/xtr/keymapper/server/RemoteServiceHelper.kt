@@ -56,28 +56,6 @@ object RemoteServiceHelper {
     var useShizuku = false
 
     @JvmStatic
-    fun pauseKeymap(context: Context) {
-        getInstance(context) { service ->
-            try {
-                service?.pauseMouse()
-            } catch (e: RemoteException) {
-                Log.i(RemoteService.TAG, e.message, e)
-            }
-        }
-    }
-
-    @JvmStatic
-    fun resumeKeymap(context: Context) {
-        getInstance(context) { service ->
-            try {
-                service?.resumeMouse()
-            } catch (e: RemoteException) {
-                Log.i(RemoteService.TAG, e.message, e)
-            }
-        }
-    }
-
-    @JvmStatic
     fun reloadKeymap(context: Context) {
         getInstance(context) { service ->
             try {

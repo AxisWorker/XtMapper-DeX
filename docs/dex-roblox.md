@@ -1,13 +1,15 @@
-# XtMapper DeX 2.6.1-dex.1
+# XtMapper DeX 2.6.1-dex.2
 
 Primeira versão voltada ao Samsung DeX em monitor externo. Base GPL-3.0 do
 XtMapper v2.6.1. Alvo inicial Galaxy S9 SM-G9600, Android 10 e KernelSU.
 
 ## Roblox com teclado e mouse nativos
 
-O fork declara tela sensível ao toque opcional e permite janelas
-redimensionáveis. Para testar a abertura, procure **XtMapper DeX** na lista de
-apps do monitor e abra o app diretamente pelo DeX.
+O fork declara toque opcional e permite janelas redimensionáveis. A versão
+dex.2 remove o registro de teclado virtual, que pode impedir a abertura em
+versões antigas do DeX. A captura de periféricos do mapeador usa o serviço
+próprio. O atalho nativo também pode ser usado pelo celular enquanto o DeX
+estiver ativo no monitor.
 
 1. Encerre a captura do XtMapper original se ele estiver em execução.
 2. Abra **XtMapper DeX** no monitor e escolha **Abrir Roblox com controles nativos**.

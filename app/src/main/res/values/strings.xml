@@ -166,7 +166,7 @@
     <string name="notification_launch_editor">Touch to launch editor (%1$s)</string>
     <string name="stop_service">Stop service</string>
     <string name="dex_roblox_launch">Open Roblox with native controls</string>
-    <string name="dex_roblox_use_external_display">Open XtMapper DeX on your DeX monitor first.</string>
+    <string name="dex_roblox_use_external_display">Connect a monitor and start Samsung DeX first.</string>
     <string name="dex_roblox_not_installed">Install Roblox to use this shortcut.</string>
     <string name="dex_roblox_launch_failed">Open Roblox directly from the DeX app drawer.</string>
 </resources>

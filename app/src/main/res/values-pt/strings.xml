@@ -155,7 +155,7 @@
     <string name="notification_launch_editor">Toque para abrir o editor (%1$s)</string>
     <string name="stop_service">Parar serviço</string>
     <string name="dex_roblox_launch">Abrir Roblox com controles nativos</string>
-    <string name="dex_roblox_use_external_display">Abra o XtMapper DeX no monitor do DeX primeiro.</string>
+    <string name="dex_roblox_use_external_display">Conecte um monitor e inicie o Samsung DeX primeiro.</string>
     <string name="dex_roblox_not_installed">Instale o Roblox para usar este atalho.</string>
     <string name="dex_roblox_launch_failed">Abra o Roblox diretamente pela lista de apps do DeX.</string>
 </resources>

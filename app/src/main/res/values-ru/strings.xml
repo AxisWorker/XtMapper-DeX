@@ -155,7 +155,7 @@
     <string name="notification_launch_editor">Нажмите, чтобы открыть редактор (%1$s)</string>
     <string name="stop_service">Остановить службу</string>
     <string name="dex_roblox_launch">Открыть Roblox с нативным управлением</string>
-    <string name="dex_roblox_use_external_display">Сначала откройте XtMapper DeX на мониторе DeX.</string>
+    <string name="dex_roblox_use_external_display">Сначала подключите монитор и запустите Samsung DeX.</string>
     <string name="dex_roblox_not_installed">Установите Roblox, чтобы использовать этот ярлык.</string>
     <string name="dex_roblox_launch_failed">Откройте Roblox прямо из списка приложений DeX.</string>
 </resources>

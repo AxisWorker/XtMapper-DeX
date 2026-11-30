@@ -23,8 +23,8 @@ android {
         applicationId = "xtr.keymapper.dex"
         minSdk = 25
         targetSdk = 34
-        versionCode = 26
-        versionName = "2.6.1-dex.1"
+        versionCode = 27
+        versionName = "2.6.1-dex.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -267,11 +267,29 @@ class MainActivity : AppCompatActivity() {
 
     @Suppress("DEPRECATION") // Activity display on Android 10.
     fun launchRobloxNative() {
-        val targetDisplay = windowManager.defaultDisplay
-        if (targetDisplay.displayId == Display.DEFAULT_DISPLAY) {
-            Toast.makeText(this, R.string.dex_roblox_use_external_display, Toast.LENGTH_LONG).show()
+        val currentDisplayId = windowManager.defaultDisplay.displayId
+        if (currentDisplayId != Display.DEFAULT_DISPLAY) {
+            launchRobloxNative(currentDisplayId)
             return
         }
+
+        val externalDisplays = getSystemService(DisplayManager::class.java).displays.filter {
+            it.displayId != Display.DEFAULT_DISPLAY && it.isValid && (it.flags and Display.FLAG_PRIVATE) == 0
+        }
+        when (externalDisplays.size) {
+            0 -> Toast.makeText(this, R.string.dex_roblox_use_external_display, Toast.LENGTH_LONG).show()
+            1 -> launchRobloxNative(externalDisplays.single().displayId)
+            else -> MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.select_a_display)
+                .setItems(externalDisplays.map { it.name }.toTypedArray()) { _, index ->
+                    launchRobloxNative(externalDisplays[index].displayId)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+    }
+
+    private fun launchRobloxNative(displayId: Int) {
         val launch = packageManager.getLaunchIntentForPackage("com.roblox.client")
         if (launch == null) {
             Toast.makeText(this, R.string.dex_roblox_not_installed, Toast.LENGTH_LONG).show()
@@ -279,7 +297,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         stopPointer()
-        val options = ActivityOptionsCompat.makeBasic().setLaunchDisplayId(targetDisplay.displayId)
+        val options = ActivityOptionsCompat.makeBasic().setLaunchDisplayId(displayId)
         try {
             startActivity(launch, options.toBundle())
         } catch (error: RuntimeException) {

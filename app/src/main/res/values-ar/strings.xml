@@ -152,7 +152,7 @@
     <string name="notification_launch_editor">انقر لفتح محرر تعيين المفاتيح (%1$s)</string>
     <string name="stop_service">إيقاف الخدمة</string>
     <string name="dex_roblox_launch">فتح Roblox باستخدام لوحة المفاتيح والفأرة مباشرةً</string>
-    <string name="dex_roblox_use_external_display">افتح XtMapper DeX على شاشة DeX أولاً.</string>
+    <string name="dex_roblox_use_external_display">صِل شاشة وفعّل Samsung DeX أولاً.</string>
     <string name="dex_roblox_not_installed">ثبّت Roblox لاستخدام هذا الاختصار.</string>
     <string name="dex_roblox_launch_failed">افتح Roblox مباشرةً من قائمة تطبيقات DeX.</string>
 </resources>

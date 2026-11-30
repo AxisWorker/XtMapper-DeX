@@ -84,19 +84,7 @@
             android:name=".TouchPointer"
             android:enabled="true"
             android:exported="false"
-            android:foregroundServiceType="specialUse" /> <!-- Declares the input method service. -->
-        <service
-            android:name=".service.InputListenerService"
-            android:exported="true"
-            android:permission="android.permission.BIND_INPUT_METHOD" >
-            <intent-filter>
-                <action android:name="android.view.InputMethod" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.view.im"
-                android:resource="@xml/method" />
-        </service>
+            android:foregroundServiceType="specialUse" />
 
         <service
             android:name=".service.KeymapperTileService"
