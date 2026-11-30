@@ -154,4 +154,8 @@
     <string name="keymapper_service_running">El servicio de XtMapper está en ejecución</string>
     <string name="notification_launch_editor">Toca para abrir el editor (%1$s)</string>
     <string name="stop_service">Detener servicio</string>
+    <string name="dex_roblox_launch">Abrir Roblox con controles nativos</string>
+    <string name="dex_roblox_use_external_display">Abre XtMapper DeX primero en el monitor de DeX.</string>
+    <string name="dex_roblox_not_installed">Instala Roblox para usar este acceso directo.</string>
+    <string name="dex_roblox_launch_failed">Abre Roblox directamente desde la lista de aplicaciones de DeX.</string>
 </resources>

@@ -148,4 +148,8 @@
     <string name="keymapper_service_running">Le service XtMapper est en cours</string>
     <string name="notification_launch_editor">Appuyez pour ouvrir l’éditeur (%1$s)</string>
     <string name="stop_service">Arrêter le service</string>
+    <string name="dex_roblox_launch">Ouvrir Roblox avec les commandes natives</string>
+    <string name="dex_roblox_use_external_display">Ouvrez d’abord XtMapper DeX sur le moniteur DeX.</string>
+    <string name="dex_roblox_not_installed">Installez Roblox pour utiliser ce raccourci.</string>
+    <string name="dex_roblox_launch_failed">Ouvrez Roblox directement depuis la liste des applications de DeX.</string>
 </resources>

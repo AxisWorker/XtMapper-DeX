@@ -150,4 +150,8 @@
     <string name="keymapper_service_running">XtMapper ਸੇਵਾ ਚੱਲ ਰਹੀ ਹੈ</string>
     <string name="notification_launch_editor">ਸੰਪਾਦਕ ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ (%1$s)</string>
     <string name="stop_service">ਸੇਵਾ ਬੰਦ ਕਰੋ</string>
+    <string name="dex_roblox_launch">Roblox ਨੂੰ ਮੂਲ ਕੰਟਰੋਲਾਂ ਨਾਲ ਖੋਲ੍ਹੋ</string>
+    <string name="dex_roblox_use_external_display">ਪਹਿਲਾਂ ਆਪਣੇ DeX ਮਾਨੀਟਰ ’ਤੇ XtMapper DeX ਖੋਲ੍ਹੋ।</string>
+    <string name="dex_roblox_not_installed">ਇਸ ਸ਼ਾਰਟਕੱਟ ਨੂੰ ਵਰਤਣ ਲਈ Roblox ਇੰਸਟਾਲ ਕਰੋ।</string>
+    <string name="dex_roblox_launch_failed">Roblox ਨੂੰ DeX ਦੀ ਐਪ ਸੂਚੀ ਤੋਂ ਸਿੱਧਾ ਖੋਲ੍ਹੋ।</string>
 </resources>

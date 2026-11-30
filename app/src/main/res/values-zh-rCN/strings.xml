@@ -149,4 +149,8 @@
     <string name="keymapper_service_running">XtMapper 服务正在运行</string>
     <string name="notification_launch_editor">点按打开编辑器（%1$s）</string>
     <string name="stop_service">停止服务</string>
+    <string name="dex_roblox_launch">使用原生键鼠控制打开 Roblox</string>
+    <string name="dex_roblox_use_external_display">请先在 DeX 显示器上打开 XtMapper DeX。</string>
+    <string name="dex_roblox_not_installed">请先安装 Roblox 以使用此快捷方式。</string>
+    <string name="dex_roblox_launch_failed">请直接从 DeX 的应用列表打开 Roblox。</string>
 </resources>
