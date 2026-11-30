@@ -361,12 +361,14 @@ class EditorUI(
         settingsOverlay.binding.catalog.setOnClickListener { macroView.clearCanvasAndFinish() }
     }
 
+    @Suppress("DEPRECATION") // WindowManager display for Android 10.
     fun closeEditor() {
         if (startMode == START_EDITOR) saveKeymap()
         if (startMode != SHOW_KEYMAP_ONLY) {
             unregisterOnKeyEventListener()
             settingsOverlay!!.onDestroyView()
 
+            val editorDisplayId = context.getSystemService(WindowManager::class.java).defaultDisplay.displayId
             removeView(mainView!!)
             if (editorCallback != null) editorCallback.onEditorClosed()
             else RemoteServiceHelper.reloadKeymap(context)
@@ -375,7 +377,7 @@ class EditorUI(
             val keymapConfig = KeymapConfig(context)
             // We stopped the service, so we must restart it
             RemoteServiceHelper.runIfActive(context) {
-                if (keymapConfig.showControls) ShowKeymapService.start(context, profileName)
+                if (keymapConfig.showControls) ShowKeymapService.start(context, profileName, editorDisplayId)
             }
         } else removeView(keysContainerView)
 

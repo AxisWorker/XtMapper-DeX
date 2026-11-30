@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.os.SystemClock
+import android.view.Display
 import android.view.InputDevice
 import android.view.InputEvent
 import android.view.MotionEvent
@@ -23,6 +24,7 @@ class Input(private val displayId: Int) {
     private val pointerCoords = arrayOfNulls<MotionEvent.PointerCoords>(PointersState.MAX_POINTERS)
     private var lastTouchDown: Long = 0
     private var pointerCount = 0
+    private var displayRoutingErrorLogged = false
 
     private val mScrollThread = SmoothScrollThread()
 
@@ -220,12 +222,23 @@ class Input(private val displayId: Int) {
 
     private fun injectInputEvent(motionEvent: MotionEvent) {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && setDisplayIdMethod != null) {
-                setDisplayIdMethod!!.invoke(motionEvent, displayId)
+            val setDisplay = setDisplayIdMethod
+            if (setDisplay != null) {
+                setDisplay.invoke(motionEvent, displayId)
+            } else if (displayId != Display.DEFAULT_DISPLAY) {
+                if (!displayRoutingErrorLogged) {
+                    displayRoutingErrorLogged = true
+                    XtLogger.error(RemoteService.TAG, "Cannot route input to display $displayId")
+                }
+                return
             }
-            injectInputEventMethod!!.invoke(inputManager, motionEvent, displayId)
+
+            // The second argument is the injection mode. The display is carried by the event.
+            requireNotNull(injectInputEventMethod).invoke(inputManager, motionEvent, INJECT_INPUT_EVENT_MODE_ASYNC)
         } catch (e: Exception) {
             XtLogger.error(RemoteService.TAG, "Input operation failed", e)
+        } finally {
+            motionEvent.recycle()
         }
     }
 
@@ -300,10 +313,20 @@ class Input(private val displayId: Int) {
     }
 
     companion object {
+        private const val INJECT_INPUT_EVENT_MODE_ASYNC = 0
+
         internal var injectInputEventMethod: Method? = null
         internal var inputManager: Any? = null
         internal var setDisplayIdMethod: Method? = null
         internal var setActionButtonMethod: Method? = null
+
+        internal fun resolveMotionEventDisplaySetter(): Method? =
+            try {
+                MotionEvent::class.java.getMethod("setDisplayId", Int::class.javaPrimitiveType)
+            } catch (error: ReflectiveOperationException) {
+                XtLogger.warn(RemoteService.TAG, "MotionEvent display routing is unavailable", error)
+                null
+            }
 
         init {
             var methodName = "getInstance"
@@ -318,21 +341,13 @@ class Input(private val displayId: Int) {
 
                 inputManager = inputManagerClass.getDeclaredMethod(methodName)
                     .invoke(null, *objArr)
-                //Make MotionEvent.obtain() method accessible
-                methodName = "obtain"
-                MotionEvent::class.java.getDeclaredMethod(methodName)
-                    .isAccessible = true
-
                 //Get the reference to injectInputEvent method
                 methodName = "injectInputEvent"
 
                 injectInputEventMethod = inputManagerClass.getMethod(methodName, InputEvent::class.java, Int::class.javaPrimitiveType)
 
-                // Get the reference to setDisplayId method
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    methodName = "setDisplayId"
-                    setDisplayIdMethod = MotionEvent::class.java.getDeclaredMethod(methodName, Int::class.javaPrimitiveType)
-                    setDisplayIdMethod!!.isAccessible = true
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    setDisplayIdMethod = resolveMotionEventDisplaySetter()
                 }
                 setActionButtonMethod = MotionEvent::class.java.getDeclaredMethod("setActionButton", Int::class.javaPrimitiveType)
                 setActionButtonMethod!!.isAccessible = true

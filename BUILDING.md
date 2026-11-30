@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- JDK 21. The Gradle daemon JVM configuration requests this version and can provision it through Foojay.
+- The Gradle daemon uses JetBrains Runtime 25 as configured in `gradle/gradle-daemon-jvm.properties`. Gradle can provision it through Foojay. The app compiles with Java 21 source and target compatibility.
 - Android SDK Platform 37.0, Build Tools `36.0.0`, and Android NDK `30.0.16248370`, as configured by the app module.
 - An Android SDK installation with its licenses accepted. Gradle downloads the wrapper and project dependencies on the first build.
 

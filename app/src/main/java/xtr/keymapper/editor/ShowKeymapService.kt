@@ -3,9 +3,12 @@ package xtr.keymapper.editor
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.hardware.display.DisplayManager
 import android.os.IBinder
+import android.view.Display
 import androidx.appcompat.view.ContextThemeWrapper
 import xtr.keymapper.R
+import xtr.keymapper.TouchPointer
 import xtr.keymapper.keymap.KeymapConfig
 
 class ShowKeymapService : Service() {
@@ -25,10 +28,17 @@ class ShowKeymapService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         editorUi?.closeEditor()
 
-        var selectedProfile = intent!!.getStringExtra(EditorActivity.PROFILE_NAME) ?: "Default"
+        val selectedProfile = intent?.getStringExtra(EditorActivity.PROFILE_NAME) ?: "Default"
+        val displayId = intent?.getIntExtra(TouchPointer.DISPLAY_ID, Display.DEFAULT_DISPLAY)
+            ?: Display.DEFAULT_DISPLAY
+        val display = getSystemService(DisplayManager::class.java).getDisplay(displayId)
+        if (display == null) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
 
         val keymapConfig = KeymapConfig(this)
-        val context = ContextThemeWrapper(this, R.style.Theme_XtMapper)
+        val context = ContextThemeWrapper(createDisplayContext(display), R.style.Theme_XtMapper)
         editorUi = EditorUI(context, editorCallback, selectedProfile, EditorUI.SHOW_KEYMAP_ONLY, null)
         editorUi!!.loadKeymapAndObserveSizeChanges()
         editorUi!!.showControls(keymapConfig.showControlsOpacity)
@@ -52,10 +62,12 @@ class ShowKeymapService : Service() {
          *
          * @param context Application context used to launch the service.
          * @param selectedProfile Profile name whose keys are displayed.
+         * @param displayId Display used by the active mapper session.
          */
-        fun start(context: Context, selectedProfile: String?) {
+        fun start(context: Context, selectedProfile: String?, displayId: Int) {
             val intent = Intent(context, ShowKeymapService::class.java)
             intent.putExtra(EditorActivity.PROFILE_NAME, selectedProfile)
+            intent.putExtra(TouchPointer.DISPLAY_ID, displayId)
             context.startService(intent)
         }
     }

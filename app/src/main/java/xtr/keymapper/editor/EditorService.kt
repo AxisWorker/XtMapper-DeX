@@ -1,13 +1,16 @@
 package xtr.keymapper.editor
 
-import android.content.Context
 import android.content.Intent
+import android.hardware.display.DisplayManager
 import android.os.IBinder
 import android.os.RemoteException
 import android.util.Log
+import android.view.Display
+import androidx.core.app.ActivityOptionsCompat
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.compose.ui.platform.ComposeView
 import xtr.keymapper.R
+import xtr.keymapper.TouchPointer
 import xtr.keymapper.keymap.KeymapConfig
 import xtr.keymapper.server.RemoteServiceHelper
 
@@ -24,8 +27,16 @@ class EditorService : ComposeLifecycleService() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
         val selectedProfile = intent?.getStringExtra(EditorActivity.PROFILE_NAME)
-            ?: xtr.keymapper.TouchPointer.currentSelectedProfile
+            ?: TouchPointer.currentSelectedProfile
             ?: "Default"
+
+        val displayId = intent?.getIntExtra(TouchPointer.DISPLAY_ID, Display.DEFAULT_DISPLAY)
+            ?: Display.DEFAULT_DISPLAY
+        val display = getSystemService(DisplayManager::class.java).getDisplay(displayId)
+        if (display == null) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
 
         val keymapConfig = KeymapConfig(this)
         RemoteServiceHelper.useShizuku = keymapConfig.isShizukuMode
@@ -33,7 +44,7 @@ class EditorService : ComposeLifecycleService() {
         if (keymapConfig.editorOverlay) {
 
             val context = ContextThemeWrapper(
-                this,
+                createDisplayContext(display),
                 R.style.Theme_XtMapper
             )
 
@@ -70,7 +81,8 @@ class EditorService : ComposeLifecycleService() {
                 selectedProfile
             )
 
-            startActivity(newIntent)
+            val options = ActivityOptionsCompat.makeBasic().setLaunchDisplayId(displayId)
+            startActivity(newIntent, options.toBundle())
         }
 
         return START_NOT_STICKY

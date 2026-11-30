@@ -24,6 +24,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.core.app.ActivityOptionsCompat
 import androidx.annotation.UiThread
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.runtime.getValue
@@ -89,6 +90,7 @@ class TouchPointer : Service() {
             return START_NOT_STICKY
         }
 
+        displayId = i.getIntExtra(DISPLAY_ID, Display.DEFAULT_DISPLAY)
         this.selectedProfile = i.getStringExtra(EditorActivity.PROFILE_NAME)
         if (this.selectedProfile == null) {
             this.selectedProfile = KeymapProfiles(this).getLastSelectedProfile()
@@ -110,8 +112,6 @@ class TouchPointer : Service() {
         } else {
             startForeground(2, notification)
         }
-
-        this.displayId = i.getIntExtra(DISPLAY_ID, Display.DEFAULT_DISPLAY)
 
         isRunning = true
         currentSelectedProfile = this.selectedProfile
@@ -153,6 +153,7 @@ class TouchPointer : Service() {
             }
 
             override fun onDisplayRemoved(displayId: Int) {
+                if (displayId == this@TouchPointer.displayId) stopKeymapper()
             }
         }
         getSystemService(DisplayManager::class.java).registerDisplayListener(
@@ -173,6 +174,7 @@ class TouchPointer : Service() {
         if (keymapConfig.editorOverlay) {
             val intent = Intent(this, EditorService::class.java).apply {
                 putExtra(EditorActivity.PROFILE_NAME, selectedProfile)
+                putExtra(DISPLAY_ID, displayId)
             }
             pendingIntent = PendingIntent.getService(
                 this, 0, intent,
@@ -186,7 +188,8 @@ class TouchPointer : Service() {
             }
             pendingIntent = PendingIntent.getActivity(
                 this, 0, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                ActivityOptionsCompat.makeBasic().setLaunchDisplayId(displayId).toBundle()
             )
         }
 
@@ -264,9 +267,12 @@ class TouchPointer : Service() {
             mService = service
             val keymapConfig = KeymapConfig(this)
             val displayManager = getSystemService(DisplayManager::class.java)
-            val display = displayManager.getDisplay(displayId) ?: displayManager.getDisplay(Display.DEFAULT_DISPLAY)
+            val display = displayManager.getDisplay(displayId) ?: run {
+                stopKeymapper()
+                return@getInstance
+            }
             val size = Point()
-            display?.getRealSize(size)
+            display.getRealSize(size)
             mWindowManager =
                 this.displayContext.getSystemService(WindowManager::class.java)
             try {
@@ -314,11 +320,11 @@ class TouchPointer : Service() {
                     }
                 }
                 if (keymapConfig.showControls) {
-                    ShowKeymapService.start(this, selectedProfile)
+                    ShowKeymapService.start(this, selectedProfile, displayId)
                 }
                 lastDisplayWidth = size.x
                 lastDisplayHeight = size.y
-                lastDisplayRotation = display?.rotation ?: 0
+                lastDisplayRotation = display.rotation
                 onConnected?.invoke()
             } catch (e: Exception) {
                 if (activityCallback != null) {
@@ -375,11 +381,18 @@ class TouchPointer : Service() {
         }
         displayListener = null
 
-        if (mService != null) try {
-            mService!!.unregisterActivityObserver(mActivityObserverCallback)
-            stopServer()
-        } catch (e: Exception) {
-            Log.e("stopServer", e.toString(), e)
+        stopService(Intent(this, ShowKeymapService::class.java))
+        mService?.let { service ->
+            try {
+                service.unregisterActivityObserver(mActivityObserverCallback)
+            } catch (e: RemoteException) {
+                Log.w("TouchPointer", "Could not unregister the activity observer", e)
+            }
+            try {
+                service.stopServer()
+            } catch (e: RemoteException) {
+                Log.w("TouchPointer", "Could not stop the remote mapping session", e)
+            }
         }
         mService = null
 
@@ -401,16 +414,11 @@ class TouchPointer : Service() {
         super.onDestroy()
     }
 
-    @Throws(RemoteException::class)
-    private fun stopServer() {
-        stopService(Intent(this, ShowKeymapService::class.java))
-        mService!!.stopServer()
-    }
-
     val mCallback: IRemoteServiceCallback = object : IRemoteServiceCallback.Stub() {
         override fun launchEditor() {
             val intent = Intent(this@TouchPointer, EditorService::class.java)
             intent.putExtra(EditorActivity.PROFILE_NAME, selectedProfile)
+            intent.putExtra(DISPLAY_ID, displayId)
             startService(intent)
         }
 

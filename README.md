@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">
-  XtMapper
+  XtMapper DeX
 </h1>
 <p align="center">
   XtMapper, a free and open source keymapper. <br>
@@ -15,6 +15,8 @@
      <img src="https://img.shields.io/github/downloads/Xtr126/XtMapper/total.svg?style=for-the-badge&logo=android" height="30px"/>
   </a>
  </p>
+
+[Uso e validação em Samsung DeX e Roblox](docs/dex-roblox.md)
 
 ## About and features
 https://xtr126.github.io/XtMapper-docs/guides/about  

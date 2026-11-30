@@ -20,11 +20,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "xtr.keymapper"
+        applicationId = "xtr.keymapper.dex"
         minSdk = 25
         targetSdk = 34
         versionCode = 26
-        versionName = "2.6.1"
+        versionName = "2.6.1-dex.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -54,7 +54,7 @@ android {
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "XtMapper(Debug)")
+            resValue("string", "app_name", "XtMapper DeX")
         }
     }
 

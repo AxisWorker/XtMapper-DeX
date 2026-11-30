@@ -583,8 +583,8 @@ class RemoteService @JvmOverloads constructor(
                 context.packageManager.getLaunchIntentForPackage(profile.packageName)
             if (launchIntent != null && launchIntent.component != null) try {
                 ProcessBuilder(
-                    "am", "start", "-a", "android.intent.action.MAIN", "-n",
-                    launchIntent.component!!.flattenToString()
+                    "am", "start", "--display", displayId.toString(),
+                    "-a", "android.intent.action.MAIN", "-n", launchIntent.component!!.flattenToString()
                 ).start()
             } catch (e: Exception) {
                 throw RuntimeException(e)
@@ -665,7 +665,10 @@ class RemoteService @JvmOverloads constructor(
      */
     override fun stopServer() {
         enforceCaller()
-        mHandler.post { stopServer(true) }
+        synchronized(mStartRequestLock) {
+            mStartRequestSequence.incrementAndGet()
+            mHandler.post { stopServer(true) }
+        }
     }
 
     /**

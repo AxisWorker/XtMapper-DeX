@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">XtMapper</string>
+    <string name="app_name" translatable="false">XtMapper DeX</string>
     <string name="start">Iniciar</string>
     <string name="configure">Configurações</string>
     <string name="help">Ajuda</string>
@@ -154,4 +154,8 @@
     <string name="keymapper_service_running">O serviço do XtMapper está em execução</string>
     <string name="notification_launch_editor">Toque para abrir o editor (%1$s)</string>
     <string name="stop_service">Parar serviço</string>
+    <string name="dex_roblox_launch">Abrir Roblox com controles nativos</string>
+    <string name="dex_roblox_use_external_display">Abra o XtMapper DeX no monitor do DeX primeiro.</string>
+    <string name="dex_roblox_not_installed">Instale o Roblox para usar este atalho.</string>
+    <string name="dex_roblox_launch_failed">Abra o Roblox diretamente pela lista de apps do DeX.</string>
 </resources>

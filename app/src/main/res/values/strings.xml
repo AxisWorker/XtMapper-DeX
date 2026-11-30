@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">XtMapper</string>
+    <string name="app_name" translatable="false">XtMapper DeX</string>
     <string name="logs">Logs</string>
     <string name="logs_access_needed">All-files access is needed to save public log files in the fixed folder below. Currently this app logs to Logcat only. You can keep using the app without granting access.</string>
     <string name="logs_grant_access">Grant access</string>
@@ -165,4 +165,8 @@
     <string name="keymapper_service_running">Keymapper service running</string>
     <string name="notification_launch_editor">Touch to launch editor (%1$s)</string>
     <string name="stop_service">Stop service</string>
+    <string name="dex_roblox_launch">Open Roblox with native controls</string>
+    <string name="dex_roblox_use_external_display">Open XtMapper DeX on your DeX monitor first.</string>
+    <string name="dex_roblox_not_installed">Install Roblox to use this shortcut.</string>
+    <string name="dex_roblox_launch_failed">Open Roblox directly from the DeX app drawer.</string>
 </resources>

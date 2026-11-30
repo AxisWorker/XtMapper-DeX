@@ -97,6 +97,7 @@ internal data class AppState(
 private fun KeymapperApp(
     state: AppState,
     onToggleService: () -> Unit = {},
+    onLaunchRobloxNative: () -> Unit = {},
     onToggleInputMode: () -> Unit = {},
     onFixPermission: () -> Unit = {},
     onTestInput: () -> Unit = {},
@@ -164,6 +165,13 @@ private fun KeymapperApp(
                                     onToggleInputMode = onToggleInputMode,
                                     onFixPermission = onFixPermission
                                 )
+                            }
+
+                            OutlinedButton(
+                                onClick = onLaunchRobloxNative,
+                                modifier = Modifier.padding(top = 12.dp)
+                            ) {
+                                Text(stringResource(R.string.dex_roblox_launch))
                             }
 
                             Spacer(modifier = Modifier.height(20.dp))
@@ -324,6 +332,7 @@ private fun GameKeyMapperActivityContent(activity: MainActivity) {
             activity.toggleServiceFromCompose()
             refresh()
         },
+        onLaunchRobloxNative = activity::launchRobloxNative,
         onToggleInputMode = {
             activity.toggleInputModeFromCompose()
             refresh()

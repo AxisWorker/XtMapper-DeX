@@ -20,7 +20,9 @@ import android.os.Looper
 import android.os.Process
 import android.os.RemoteException
 import android.provider.Settings
+import android.view.Display
 import android.widget.Toast
+import androidx.core.app.ActivityOptionsCompat
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.DialogFragment
@@ -263,10 +265,40 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION") // Activity display on Android 10.
+    fun launchRobloxNative() {
+        val targetDisplay = windowManager.defaultDisplay
+        if (targetDisplay.displayId == Display.DEFAULT_DISPLAY) {
+            Toast.makeText(this, R.string.dex_roblox_use_external_display, Toast.LENGTH_LONG).show()
+            return
+        }
+        val launch = packageManager.getLaunchIntentForPackage("com.roblox.client")
+        if (launch == null) {
+            Toast.makeText(this, R.string.dex_roblox_not_installed, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        stopPointer()
+        val options = ActivityOptionsCompat.makeBasic().setLaunchDisplayId(targetDisplay.displayId)
+        try {
+            startActivity(launch, options.toBundle())
+        } catch (error: RuntimeException) {
+            if (error !is ActivityNotFoundException &&
+                error !is SecurityException && error !is IllegalArgumentException
+            ) throw error
+            Log.w("MainActivity", "Roblox launch on external display failed", error)
+            Toast.makeText(this, R.string.dex_roblox_launch_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    @Suppress("DEPRECATION") // Activity display on Android 10.
     fun startPointer() {
         val displayManager = getSystemService(DisplayManager::class.java)
 
-        if (displayManager.displays.size > 1) {
+        val currentDisplayId = windowManager.defaultDisplay.displayId
+        if (currentDisplayId != Display.DEFAULT_DISPLAY) {
+            startPointer(currentDisplayId)
+        } else if (displayManager.displays.size > 1) {
             displaySelector?.launch()
         } else {
             startPointer(null)
@@ -406,6 +438,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION") // Activity display on Android 10.
     private fun startEditor() {
         if (selectedProfileName == null) {
             showAlertDialog(R.string.no_profile_selected, R.string.select_profile_from_below, null, R.string.ok)
@@ -414,7 +447,8 @@ class MainActivity : AppCompatActivity() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
             intent.putExtra(EditorActivity.PROFILE_NAME, selectedProfileName)
-            startActivity(intent)
+            val options = ActivityOptionsCompat.makeBasic().setLaunchDisplayId(windowManager.defaultDisplay.displayId)
+            startActivity(intent, options.toBundle())
         }
     }
 
